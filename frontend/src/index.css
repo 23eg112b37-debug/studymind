@@ -1,0 +1,184 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  background-color: #0a0500;
+  color: #e8d5c0;
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  min-height: 100vh;
+}
+
+h1,h2,h3,h4,h5,h6 { font-family: 'Space Grotesk', sans-serif; }
+
+/* ── Scrollbar ─────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #0a0500; }
+::-webkit-scrollbar-thumb { background: #c2410c; border-radius: 3px; }
+
+/* ── App background ─────────────────────── */
+.app-bg {
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(194,65,12,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 70%, rgba(180,83,9,0.10) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, rgba(120,53,15,0.08) 0%, transparent 40%),
+    #0a0500;
+  min-height: 100vh;
+}
+
+/* ── Navbar glass ─────────────────────── */
+.navbar-glass {
+  background: rgba(10, 5, 0, 0.85);
+  backdrop-filter: blur(16px);
+}
+
+/* ── Glass card ─────────────────────── */
+.glass-card {
+  background: rgba(20, 9, 0, 0.75);
+  border: 1px solid rgba(194, 65, 12, 0.18);
+  backdrop-filter: blur(12px);
+}
+
+/* ── Orange sheen card (hero cards) ─── */
+.sheen-card {
+  background: linear-gradient(135deg,
+    rgba(30,12,0,0.9) 0%,
+    rgba(20,8,0,0.95) 50%,
+    rgba(30,12,0,0.9) 100%);
+  border: 1px solid rgba(234,88,12,0.22);
+  position: relative;
+  overflow: hidden;
+}
+.sheen-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -60%;
+  width: 40%; height: 100%;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(251,146,60,0.07),
+    transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s ease;
+}
+.sheen-card:hover::before { left: 120%; }
+.sheen-card:hover {
+  border-color: rgba(234,88,12,0.45);
+}
+
+/* ── Gradient text ─────────────────── */
+.orange-gradient-text {
+  background: linear-gradient(135deg, #fb923c, #f97316, #ea580c);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b, #d97706);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Buttons ────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #c2410c, #9a3412);
+  border: 1px solid rgba(251,146,60,0.35);
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(251,146,60,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover::after { opacity: 1; }
+.btn-primary:hover {
+  box-shadow: 0 0 24px rgba(194,65,12,0.5), 0 0 48px rgba(194,65,12,0.2);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: rgba(20,9,0,0.8);
+  border: 1px solid rgba(194,65,12,0.3);
+  transition: all 0.2s;
+}
+.btn-secondary:hover {
+  border-color: rgba(234,88,12,0.6);
+  background: rgba(30,12,0,0.9);
+  box-shadow: 0 0 12px rgba(194,65,12,0.2);
+}
+
+/* ── Glow effects ─────────────────── */
+.glow-orange {
+  box-shadow: 0 0 30px rgba(194,65,12,0.3), 0 0 60px rgba(194,65,12,0.1);
+}
+
+/* ── Animations ──────────────────── */
+@keyframes float {
+  0%,100% { transform: translateY(0px); }
+  50%      { transform: translateY(-10px); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%,100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.08); }
+}
+.animate-pulse-slow { animation: pulse-glow 4s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes shimmer-x {
+  0%   { transform: translateX(-100%) skewX(-15deg); }
+  100% { transform: translateX(300%) skewX(-15deg); }
+}
+
+/* Subtle grid pattern */
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(194,65,12,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(194,65,12,0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ── Rendered markdown (Notes page) ───── */
+.md-notes { color: #e7d9c8; line-height: 1.7; font-size: 0.925rem; }
+.md-notes h1 { font-size: 1.6rem; font-weight: 700; color: #fb923c; margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid rgba(194,65,12,.3); }
+.md-notes h2 { font-size: 1.2rem; font-weight: 700; color: #fdba74; margin: 1.6rem 0 .5rem; }
+.md-notes h3 { font-size: 1rem; font-weight: 600; color: #fcd9b0; margin: 1.1rem 0 .35rem; }
+.md-notes p  { margin: .5rem 0; }
+.md-notes ul { list-style: disc; padding-left: 1.4rem; margin: .5rem 0; }
+.md-notes ol { list-style: decimal; padding-left: 1.4rem; margin: .5rem 0; }
+.md-notes li { margin: .2rem 0; }
+.md-notes li::marker { color: #c2410c; }
+.md-notes strong { color: #fbbf24; font-weight: 600; }
+.md-notes code { background: rgba(0,0,0,.4); padding: .1rem .35rem; border-radius: .3rem; font-size: .85em; color: #fdba74; }
+.md-notes blockquote { border-left: 3px solid #c2410c; padding-left: .9rem; color: #a8a29e; margin: .8rem 0; }
+.md-notes hr { border: 0; border-top: 1px solid rgba(194,65,12,.25); margin: 1.5rem 0; }
+.md-notes table { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .85rem; }
+.md-notes th { text-align: left; background: rgba(194,65,12,.2); color: #fdba74; padding: .45rem .7rem; border: 1px solid rgba(194,65,12,.3); }
+.md-notes td { padding: .4rem .7rem; border: 1px solid rgba(194,65,12,.2); }
+.md-notes .table-wrap { overflow-x: auto; }
+
+/* Chat bubbles: keep single line breaks (quiz options, lists) and use a slightly smaller type size */
+.md-chat { font-size: 0.875rem; }
+.md-chat p, .md-chat li { white-space: pre-line; }
+.md-chat > :first-child { margin-top: 0; }
+.md-chat > :last-child { margin-bottom: 0; }
+.md-chat h1 { font-size: 1.25rem; }
+.md-chat h2 { font-size: 1.05rem; margin-top: 1.2rem; }

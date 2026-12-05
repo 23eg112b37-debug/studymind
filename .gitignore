@@ -1,0 +1,13 @@
+# NEVER upload these to GitHub
+.env
+**/.env
+backend/database/
+backend/uploads/
+# build / environment folders
+node_modules/
+frontend/dist/
+backend/static/
+venv/
+__pycache__/
+*.pyc
+*.zip

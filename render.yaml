@@ -1,0 +1,27 @@
+# Render "Blueprint": lets you create the whole service from this file (Dashboard -> New -> Blueprint).
+# You can also create the same thing by hand - see DEPLOYMENT.md, Path B.
+services:
+  - type: web
+    name: studymind
+    runtime: docker
+    plan: standard            # 2 GB RAM. A persistent disk needs a PAID plan.
+    healthCheckPath: /health
+    disk:
+      name: studymind-data
+      mountPath: /data
+      sizeGB: 5
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false           # you type it in the Render dashboard (never put it in this file)
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: GROQ_VISION_MODEL
+        value: qwen/qwen3.8-27b
+      - key: DATA_DIR
+        value: /data
+      - key: EMBEDDINGS
+        value: onnx
+      - key: SERVE_FRONTEND
+        value: "1"
+      - key: ANONYMIZED_TELEMETRY
+        value: "False"
